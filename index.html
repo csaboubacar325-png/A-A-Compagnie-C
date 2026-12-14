@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A&A Company | Concession Automobile de Prestige</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A028',
+                            600: '#B08D1E',
+                        },
+                        dark: {
+                            900: '#0B0D10',
+                            800: '#13171D',
+                            700: '#1C222B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0B0D10; }
+        ::-webkit-scrollbar-thumb { background: #C5A028; border-radius: 4px; }
+        
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(11, 13, 16, 0.92), rgba(11, 13, 16, 0.55)), 
+                              url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-zoom:hover img {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-100 font-sans antialiased selection:bg-gold-500 selection:text-black">
+
+    <!-- BANNIÈRE MODE DÉMONSTRATION -->
+    <div class="bg-gold-500 text-black text-xs font-bold py-1.5 px-4 text-center tracking-wider uppercase">
+        <i class="fas fa-info-circle mr-1.5"></i> Projet de démonstration — Plateforme officielle A&A Company (Simulations de transactions uniquement)
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-dark-900/95 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-black font-serif font-bold text-xl shadow-lg shadow-gold-500/20">
+                        A&A
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold tracking-wider text-white block leading-none">A&A COMPANY</span>
+                        <span class="text-[10px] tracking-[0.25em] text-gold-400 uppercase font-semibold">Luxury Motors</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#accueil" class="text-white hover:text-gold-400 transition">Accueil</a>
+                    <a href="#catalogue" class="text-gray-300 hover:text-gold-400 transition">Catalogue</a>
+                    <a href="#services" class="text-gray-300 hover:text-gold-400 transition">Services & Garanties</a>
+                    <a href="#essai" class="text-gray-300 hover:text-gold-400 transition">Réserver un essai</a>
+                    <a href="#contact" class="text-gray-300 hover:text-gold-400 transition">Contact</a>
+                </nav>
+
+                <!-- Bouton Panier -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative bg-dark-700 hover:bg-dark-800 border border-gray-700 hover:border-gold-500 text-white px-4 py-2.5 rounded-lg flex items-center space-x-2 transition">
+                        <i class="fas fa-shopping-bag text-gold-400"></i>
+                        <span class="text-sm font-semibold hidden sm:inline">Panier</span>
+                        <span id="cart-badge" class="bg-gold-500 text-black text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="accueil" class="hero-bg relative py-24 lg:py-36 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span class="inline-block py-1 px-3 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold tracking-widest uppercase mb-6">
+                    Collection Exclusive 2026
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                    L'Excellence Automobile chez <span class="text-gold-400">A&A Company</span>
+                </h1>
+                <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                    Découvrez notre sélection rigoureuse de véhicules d'exception : supercars, berlines de luxe et SUV sportifs certifiés, inspectés sur 150 points de contrôle.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#catalogue" class="bg-gold-500 hover:bg-gold-600 text-black font-bold px-8 py-4 rounded-lg transition shadow-lg shadow-gold-500/20 flex items-center">
+                        Explorer le catalogue <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#essai" class="bg-dark-800/80 hover:bg-dark-700 border border-gray-600 text-white font-semibold px-8 py-4 rounded-lg transition">
+                        Planifier un essai privé
+                    </a>
+                </div>
+                
+                <!-- Statistiques -->
+                <div class="grid grid-cols-3 gap-6 mt-14 pt-8 border-t border-gray-800">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-bold text-white">100%</p>
+                        <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Historique Certifié</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-bold text-gold-400">24 Mois</p>
+                        <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Garantie Premium</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-bold text-white">48h</p>
+                        <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Livraison Sécurisée</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION CATALOGUE -->
+    <section id="catalogue" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span class="text-gold-400 text-xs font-bold tracking-widest uppercase">Notre Showroom</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Véhicules Disponibles</h2>
+            </div>
+
+            <!-- Barre de recherche et filtres -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3.5 top-3.5 text-gray-400 text-sm"></i>
+                    <input type="text" id="search-input" onkeyup="filterCars()" placeholder="Rechercher un modèle..." 
+                           class="bg-dark-800 border border-gray-700 text-white text-sm rounded-lg pl-10 pr-4 py-2.5 focus:outline-none focus:border-gold-500 w-full sm:w-64">
+                </div>
+                <select id="brand-filter" onchange="filterCars()" class="bg-dark-800 border border-gray-700 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-gold-500">
+                    <option value="all">Toutes les marques</option>
+                    <option value="Mercedes-Benz">Mercedes-Benz</option>
+                    <option value="BMW">BMW</option>
+                    <option value="Porsche">Porsche</option>
+                    <option value="Audi">Audi</option>
+                    <option value="Lamborghini">Lamborghini</option>
+                    <option value="Range Rover">Range Rover</option>
+                    <option value="Tesla">Tesla</option>
+                </select>
+                <select id="category-filter" onchange="filterCars()" class="bg-dark-800 border border-gray-700 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-gold-500">
+                    <option value="all">Toutes catégories</option>
+                    <option value="Sportive">Sportive / Supercar</option>
+                    <option value="SUV">SUV de Luxe</option>
+                    <option value="Berline">Berline / Break</option>
+                    <option value="Électrique">100% Électrique</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Grille des voitures (Injectée via JS) -->
+        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Les cartes sont générées dynamiquement par JavaScript -->
+        </div>
+
+        <!-- Message si aucun résultat -->
+        <div id="no-results" class="hidden text-center py-16 bg-dark-800 rounded-2xl border border-gray-800">
+            <i class="fas fa-car-side text-4xl text-gray-600 mb-4"></i>
+            <h3 class="text-xl font-bold text-white">Aucun véhicule ne correspond à votre recherche</h3>
+            <p class="text-gray-400 text-sm mt-2">Essayez de modifier vos filtres ou réinitialisez la recherche.</p>
+            <button onclick="resetFilters()" class="mt-4 bg-gold-500 text-black font-bold px-5 py-2 rounded-lg text-sm">Réinitialiser les filtres</button>
+        </div>
+    </section>
+
+    <!-- SECTION SERVICES & ENGAGEMENTS -->
+    <section id="services" class="py-20 bg-dark-800 border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold-400 text-xs font-bold tracking-widest uppercase">Pourquoi A&A Company ?</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">L'Engagement Qualité</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-dark-900 p-8 rounded-2xl border border-gray-800 hover:border-gold-500/50 transition">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Inspection 150 Points</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Chaque véhicule passe entre les mains de nos ingénieurs motoristes. Carnet d'entretien limpide, kilométrage certifié et peinture d'origine contrôlée.
+                    </p>
+                </div>
+
+                <div class="bg-dark-900 p-8 rounded-2xl border border-gray-800 hover:border-gold-500/50 transition">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Financement & Reprise</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Solutions sur-mesure (LOA, LLD, Crédit classique) et reprise immédiate de votre ancien véhicule au meilleur prix du marché.
+                    </p>
+                </div>
+
+                <div class="bg-dark-900 p-8 rounded-2xl border border-gray-800 hover:border-gold-500/50 transition">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-truck-loading"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Livraison Camion Fermé</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Recevez votre voiture directement devant votre porte par transporteur sécurisé et couvert partout en Europe et à l'international.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION RÉSERVATION D'ESSAI -->
+    <section id="essai" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-dark-800 to-dark-700 rounded-3xl border border-gray-700 p-8 md:p-12 shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-gold-400 text-xs font-bold tracking-widest uppercase">Expérience VIP</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Prenez le volant avant de décider</h2>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                        Nos conseillers privés vous accueillent dans notre showroom A&A Company ou se déplacent à votre domicile pour un essai routier personnalisé.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-gold-400 mr-3"></i> Essai sur route ouverte et voie rapide (45 min)</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-gold-400 mr-3"></i> Présentation complète des technologies embarquées</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-gold-400 mr-3"></i> Étude personnalisée de reprise ou financement</li>
+                    </ul>
+                </div>
+
+                <form onsubmit="submitTestDrive(event)" class="bg-dark-900 p-6 sm:p-8 rounded-2xl border border-gray-800 space-y-4">
+                    <h3 class="text-lg font-bold text-white mb-2">Demande d'essai routier</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Nom complet *</label>
+                            <input type="text" required placeholder="Ex: Alexandre Martin" class="w-full bg-dark-800 border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-gold-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Téléphone *</label>
+                            <input type="tel" required placeholder="+33 6 12 34 56 78" class="w-full bg-dark-800 border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-gold-500 focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Modèle souhaité *</label>
+                        <select id="test-drive-car" required class="w-full bg-dark-800 border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-gold-500 focus:outline-none">
+                            <!-- Rempli dynamiquement -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Date souhaitée *</label>
+                        <input type="date" required class="w-full bg-dark-800 border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-gold-500 focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-black font-bold py-3 rounded-lg transition text-sm">
+                        Confirmer ma demande d'essai
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-dark-900 border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto

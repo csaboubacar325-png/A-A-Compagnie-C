@@ -1,714 +1,448 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A&A Company | Concession Automobile de Prestige</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Montserrat', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        gold: {
-                            400: '#D4AF37',
-                            500: '#C5A028',
-                            600: '#B08D1E',
-                        },
-                        dark: {
-                            900: '#0B0D10',
-                            800: '#13171D',
-                            700: '#1C222B',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <title>AutoPrestige - Vente de Voitures d'Occasion & Neuves</title>
     <style>
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0B0D10; }
-        ::-webkit-scrollbar-thumb { background: #C5A028; border-radius: 4px; }
-        
-        .hero-bg {
-            background-image: linear-gradient(to right, rgba(11, 13, 16, 0.92), rgba(11, 13, 16, 0.55)), 
-                              url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
+        /* --- STYLES GÉNÉRAUX --- */
+        :root {
+            --primary: #1e293b;
+            --accent: #e11d48;
+            --accent-hover: #be123c;
+            --bg: #f8fafc;
+            --text: #334155;
+            --white: #ffffff;
         }
-        .card-zoom:hover img {
-            transform: scale(1.06);
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* --- BANNIÈRE PRINCIPALE (HERO) --- */
+        .hero {
+            background: linear-gradient(rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.8)), 
+                        url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 12px 28px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* --- CATALOGUE & FILTRES --- */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* --- GRILLE DE VOITURES --- */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-tag {
+            background: #e2e8f0;
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .car-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .car-specs {
+            display: flex;
+            justify-content: space-between;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .car-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .car-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* --- MODALE DE CONTACT --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        /* --- PIED DE PAGE --- */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
         }
     </style>
 </head>
-<body class="bg-dark-900 text-gray-100 font-sans antialiased selection:bg-gold-500 selection:text-black">
+<body>
 
-    <!-- BANNIÈRE MODE DÉMONSTRATION -->
-    <div class="bg-gold-500 text-black text-xs font-bold py-1.5 px-4 text-center tracking-wider uppercase">
-        <i class="fas fa-info-circle mr-1.5"></i> Projet de démonstration — Plateforme officielle A&A Company (Simulations de transactions uniquement)
-    </div>
-
-    <!-- NAVIGATION -->
-    <header class="sticky top-0 z-40 bg-dark-900/95 backdrop-blur-md border-b border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <a href="#" class="flex items-center space-x-3 group">
-                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-black font-serif font-bold text-xl shadow-lg shadow-gold-500/20">
-                        A&A
-                    </div>
-                    <div>
-                        <span class="font-serif text-xl font-bold tracking-wider text-white block leading-none">A&A COMPANY</span>
-                        <span class="text-[10px] tracking-[0.25em] text-gold-400 uppercase font-semibold">Luxury Motors</span>
-                    </div>
-                </a>
-
-                <!-- Menu Desktop -->
-                <nav class="hidden md:flex space-x-8 text-sm font-medium">
-                    <a href="#accueil" class="text-white hover:text-gold-400 transition">Accueil</a>
-                    <a href="#catalogue" class="text-gray-300 hover:text-gold-400 transition">Catalogue</a>
-                    <a href="#services" class="text-gray-300 hover:text-gold-400 transition">Services & Garanties</a>
-                    <a href="#essai" class="text-gray-300 hover:text-gold-400 transition">Réserver un essai</a>
-                    <a href="#contact" class="text-gray-300 hover:text-gold-400 transition">Contact</a>
-                </nav>
-
-                <!-- Bouton Panier -->
-                <div class="flex items-center space-x-4">
-                    <button onclick="toggleCart()" class="relative bg-dark-700 hover:bg-dark-800 border border-gray-700 hover:border-gold-500 text-white px-4 py-2.5 rounded-lg flex items-center space-x-2 transition">
-                        <i class="fas fa-shopping-bag text-gold-400"></i>
-                        <span class="text-sm font-semibold hidden sm:inline">Panier</span>
-                        <span id="cart-badge" class="bg-gold-500 text-black text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
-                    </button>
-                </div>
-            </div>
-        </div>
+    <!-- EN-TÊTE -->
+    <header>
+        <div class="logo">Auto<span>Prestige</span></div>
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#catalogue">Catalogue</a>
+            <a href="#contact" onclick="openModal('Demande générale')">Contact</a>
+        </nav>
     </header>
 
-    <!-- HERO SECTION -->
-    <section id="accueil" class="hero-bg relative py-24 lg:py-36 border-b border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-2xl">
-                <span class="inline-block py-1 px-3 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold tracking-widest uppercase mb-6">
-                    Collection Exclusive 2026
-                </span>
-                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-                    L'Excellence Automobile chez <span class="text-gold-400">A&A Company</span>
-                </h1>
-                <p class="text-gray-300 text-lg mb-8 leading-relaxed">
-                    Découvrez notre sélection rigoureuse de véhicules d'exception : supercars, berlines de luxe et SUV sportifs certifiés, inspectés sur 150 points de contrôle.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#catalogue" class="bg-gold-500 hover:bg-gold-600 text-black font-bold px-8 py-4 rounded-lg transition shadow-lg shadow-gold-500/20 flex items-center">
-                        Explorer le catalogue <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                    <a href="#essai" class="bg-dark-800/80 hover:bg-dark-700 border border-gray-600 text-white font-semibold px-8 py-4 rounded-lg transition">
-                        Planifier un essai privé
-                    </a>
-                </div>
-                
-                <!-- Statistiques -->
-                <div class="grid grid-cols-3 gap-6 mt-14 pt-8 border-t border-gray-800">
-                    <div>
-                        <p class="text-2xl sm:text-3xl font-bold text-white">100%</p>
-                        <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Historique Certifié</p>
+    <!-- BANNIÈRE -->
+    <section id="accueil" class="hero">
+        <h1>Trouvez la voiture de vos rêves</h1>
+        <p>Des véhicules contrôlés, garantis et prêts à prendre la route au meilleur prix.</p>
+        <a href="#catalogue" class="btn">Voir nos véhicules</a>
+    </section>
+
+    <!-- CATALOGUE -->
+    <section id="catalogue" class="container">
+        <h2 class="section-title">Nos Véhicules Disponibles</h2>
+
+        <!-- Boutons de filtre -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterCars('all', this)">Tous</button>
+            <button class="filter-btn" onclick="filterCars('berline', this)">Berlines</button>
+            <button class="filter-btn" onclick="filterCars('suv', this)">SUV</button>
+            <button class="filter-btn" onclick="filterCars('sport', this)">Sportives</button>
+        </div>
+
+        <!-- Grille des voitures -->
+        <div class="car-grid" id="carGrid">
+            
+            <!-- Voiture 1 -->
+            <div class="car-card" data-category="berline">
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80" alt="BMW Série 3" class="car-img">
+                <div class="car-info">
+                    <span class="car-tag">Berline</span>
+                    <h3 class="car-title">BMW Série 3 320d</h3>
+                    <div class="car-specs">
+                        <span>📅 2022</span>
+                        <span>🛣️ 35 000 km</span>
+                        <span>⛽ Diesel</span>
                     </div>
-                    <div>
-                        <p class="text-2xl sm:text-3xl font-bold text-gold-400">24 Mois</p>
-                        <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Garantie Premium</p>
-                    </div>
-                    <div>
-                        <p class="text-2xl sm:text-3xl font-bold text-white">48h</p>
-                        <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Livraison Sécurisée</p>
+                    <div class="car-footer">
+                        <span class="car-price">32 500 €</span>
+                        <button class="btn" onclick="openModal('BMW Série 3 320d')">Réserver</button>
                     </div>
                 </div>
             </div>
+
+            <!-- Voiture 2 -->
+            <div class="car-card" data-category="suv">
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80" alt="Range Rover Evoque" class="car-img">
+                <div class="car-info">
+                    <span class="car-tag">SUV</span>
+                    <h3 class="car-title">Range Rover Evoque</h3>
+                    <div class="car-specs">
+                        <span>📅 2021</span>
+                        <span>🛣️ 48 000 km</span>
+                        <span>⛽ Hybride</span>
+                    </div>
+                    <div class="car-footer">
+                        <span class="car-price">38 900 €</span>
+                        <button class="btn" onclick="openModal('Range Rover Evoque')">Réserver</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voiture 3 -->
+            <div class="car-card" data-category="sport">
+                <img src="https://images.unsplash.com/photo-1503376760367-13054f3427e7?auto=format&fit=crop&w=600&q=80" alt="Porsche 911" class="car-img">
+                <div class="car-info">
+                    <span class="car-tag">Sportive</span>
+                    <h3 class="car-title">Porsche 911 Carrera</h3>
+                    <div class="car-specs">
+                        <span>📅 2020</span>
+                        <span>🛣️ 22 000 km</span>
+                        <span>⛽ Essence</span>
+                    </div>
+                    <div class="car-footer">
+                        <span class="car-price">95 000 €</span>
+                        <button class="btn" onclick="openModal('Porsche 911 Carrera')">Réserver</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voiture 4 -->
+            <div class="car-card" data-category="berline">
+                <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80" alt="Mercedes Classe C" class="car-img">
+                <div class="car-info">
+                    <span class="car-tag">Berline</span>
+                    <h3 class="car-title">Mercedes-Benz Classe C</h3>
+                    <div class="car-specs">
+                        <span>📅 2023</span>
+                        <span>🛣️ 12 000 km</span>
+                        <span>⛽ Essence</span>
+                    </div>
+                    <div class="car-footer">
+                        <span class="car-price">41 000 €</span>
+                        <button class="btn" onclick="openModal('Mercedes-Benz Classe C')">Réserver</button>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <!-- SECTION CATALOGUE -->
-    <section id="catalogue" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div>
-                <span class="text-gold-400 text-xs font-bold tracking-widest uppercase">Notre Showroom</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Véhicules Disponibles</h2>
-            </div>
-
-            <!-- Barre de recherche et filtres -->
-            <div class="flex flex-col sm:flex-row gap-3">
-                <div class="relative">
-                    <i class="fas fa-search absolute left-3.5 top-3.5 text-gray-400 text-sm"></i>
-                    <input type="text" id="search-input" onkeyup="filterCars()" placeholder="Rechercher un modèle..." 
-                           class="bg-dark-800 border border-gray-700 text-white text-sm rounded-lg pl-10 pr-4 py-2.5 focus:outline-none focus:border-gold-500 w-full sm:w-64">
+    <!-- FENÊTRE MODALE DE CONTACT -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 style="margin-bottom: 15px; color: var(--primary);">Contacter le vendeur</h3>
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label>Véhicule concerné</label>
+                    <input type="text" id="carInterest" readonly style="background: #f1f5f9;">
                 </div>
-                <select id="brand-filter" onchange="filterCars()" class="bg-dark-800 border border-gray-700 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-gold-500">
-                    <option value="all">Toutes les marques</option>
-                    <option value="Mercedes-Benz">Mercedes-Benz</option>
-                    <option value="BMW">BMW</option>
-                    <option value="Porsche">Porsche</option>
-                    <option value="Audi">Audi</option>
-                    <option value="Lamborghini">Lamborghini</option>
-                    <option value="Range Rover">Range Rover</option>
-                    <option value="Tesla">Tesla</option>
-                </select>
-                <select id="category-filter" onchange="filterCars()" class="bg-dark-800 border border-gray-700 text-white text-sm rounded-lg px-4 py-2.5 focus:outline-none focus:border-gold-500">
-                    <option value="all">Toutes catégories</option>
-                    <option value="Sportive">Sportive / Supercar</option>
-                    <option value="SUV">SUV de Luxe</option>
-                    <option value="Berline">Berline / Break</option>
-                    <option value="Électrique">100% Électrique</option>
-                </select>
-            </div>
+                <div class="form-group">
+                    <label>Votre Nom</label>
+                    <input type="text" required placeholder="Jean Dupont">
+                </div>
+                <div class="form-group">
+                    <label>Votre Email ou Téléphone</label>
+                    <input type="text" required placeholder="jean@exemple.com">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="3" placeholder="Je souhaite planifier un essai..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Envoyer la demande</button>
+            </form>
         </div>
+    </div>
 
-        <!-- Grille des voitures (Injectée via JS) -->
-        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Les cartes sont générées dynamiquement par JavaScript -->
-        </div>
-
-        <!-- Message si aucun résultat -->
-        <div id="no-results" class="hidden text-center py-16 bg-dark-800 rounded-2xl border border-gray-800">
-            <i class="fas fa-car-side text-4xl text-gray-600 mb-4"></i>
-            <h3 class="text-xl font-bold text-white">Aucun véhicule ne correspond à votre recherche</h3>
-            <p class="text-gray-400 text-sm mt-2">Essayez de modifier vos filtres ou réinitialisez la recherche.</p>
-            <button onclick="resetFilters()" class="mt-4 bg-gold-500 text-black font-bold px-5 py-2 rounded-lg text-sm">Réinitialiser les filtres</button>
-        </div>
-    </section>
-
-    <!-- SECTION SERVICES & ENGAGEMENTS -->
-    <section id="services" class="py-20 bg-dark-800 border-y border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-gold-400 text-xs font-bold tracking-widest uppercase">Pourquoi A&A Company ?</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">L'Engagement Qualité</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-dark-900 p-8 rounded-2xl border border-gray-800 hover:border-gold-500/50 transition">
-                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center text-xl mb-6">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Inspection 150 Points</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Chaque véhicule passe entre les mains de nos ingénieurs motoristes. Carnet d'entretien limpide, kilométrage certifié et peinture d'origine contrôlée.
-                    </p>
-                </div>
-
-                <div class="bg-dark-900 p-8 rounded-2xl border border-gray-800 hover:border-gold-500/50 transition">
-                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center text-xl mb-6">
-                        <i class="fas fa-hand-holding-usd"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Financement & Reprise</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Solutions sur-mesure (LOA, LLD, Crédit classique) et reprise immédiate de votre ancien véhicule au meilleur prix du marché.
-                    </p>
-                </div>
-
-                <div class="bg-dark-900 p-8 rounded-2xl border border-gray-800 hover:border-gold-500/50 transition">
-                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center text-xl mb-6">
-                        <i class="fas fa-truck-loading"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Livraison Camion Fermé</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Recevez votre voiture directement devant votre porte par transporteur sécurisé et couvert partout en Europe et à l'international.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION RÉSERVATION D'ESSAI -->
-    <section id="essai" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-gradient-to-br from-dark-800 to-dark-700 rounded-3xl border border-gray-700 p-8 md:p-12 shadow-2xl">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <span class="text-gold-400 text-xs font-bold tracking-widest uppercase">Expérience VIP</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Prenez le volant avant de décider</h2>
-                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
-                        Nos conseillers privés vous accueillent dans notre showroom A&A Company ou se déplacent à votre domicile pour un essai routier personnalisé.
-                    </p>
-                    <ul class="space-y-3 text-sm text-gray-300">
-                        <li class="flex items-center"><i class="fas fa-check-circle text-gold-400 mr-3"></i> Essai sur route ouverte et voie rapide (45 min)</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-gold-400 mr-3"></i> Présentation complète des technologies embarquées</li>
-                        <li class="flex items-center"><i class="fas fa-check-circle text-gold-400 mr-3"></i> Étude personnalisée de reprise ou financement</li>
-                    </ul>
-                </div>
-
-                <form onsubmit="submitTestDrive(event)" class="bg-dark-900 p-6 sm:p-8 rounded-2xl border border-gray-800 space-y-4">
-                    <h3 class="text-lg font-bold text-white mb-2">Demande d'essai routier</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs text-gray-400 mb-1">Nom complet *</label>
-                            <input type="text" required placeholder="Ex: Alexandre Martin" class="w-full bg-dark-800 border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-gold-500 focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-gray-400 mb-1">Téléphone *</label>
-                            <input type="tel" required placeholder="+33 6 12 34 56 78" class="w-full bg-dark-800 border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-gold-500 focus:outline-none">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gray-400 mb-1">Modèle souhaité *</label>
-                        <select id="test-drive-car" required class="w-full bg-dark-800 border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-gold-500 focus:outline-none">
-                            <!-- Rempli dynamiquement -->
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gray-400 mb-1">Date souhaitée *</label>
-                        <input type="date" required class="w-full bg-dark-800 border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-gold-500 focus:outline-none">
-                    </div>
-                    <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-black font-bold py-3 rounded-lg transition text-sm">
-                        Confirmer ma demande d'essai
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer id="contact" class="bg-dark-900 border-t border-gray-800 pt-16 pb-8">
-        <div class="max-w-7xl mx-auto
-            <!-- FOOTER (Suite et fin) -->
-    <footer id="contact" class="bg-dark-900 border-t border-gray-800 pt-16 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-                <div class="col-span-1 md:col-span-2">
-                    <div class="flex items-center space-x-3 mb-4">
-                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-black font-serif font-bold text-lg">
-                            A&A
-                        </div>
-                        <span class="font-serif text-xl font-bold tracking-wider text-white">A&A COMPANY</span>
-                    </div>
-                    <p class="text-gray-400 text-sm max-w-md leading-relaxed mb-6">
-                        Votre concessionnaire de référence pour l'acquisition et la reprise de véhicules d'exception. Transparence, expertise mécanique et accompagnement sur-mesure.
-                    </p>
-                    <div class="flex space-x-4 text-gray-400">
-                        <a href="#" class="hover:text-gold-400 transition"><i class="fab fa-instagram text-xl"></i></a>
-                        <a href="#" class="hover:text-gold-400 transition"><i class="fab fa-linkedin text-xl"></i></a>
-                        <a href="#" class="hover:text-gold-400 transition"><i class="fab fa-youtube text-xl"></i></a>
-                    </div>
-                </div>
-
-                <div>
-                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigation</h4>
-                    <ul class="space-y-2.5 text-sm text-gray-400">
-                        <li><a href="#accueil" class="hover:text-gold-400 transition">Accueil</a></li>
-                        <li><a href="#catalogue" class="hover:text-gold-400 transition">Catalogue Véhicules</a></li>
-                        <li><a href="#services" class="hover:text-gold-400 transition">Nos Garanties</a></li>
-                        <li><a href="#essai" class="hover:text-gold-400 transition">Réserver un essai</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Showroom & Contact</h4>
-                    <ul class="space-y-2.5 text-sm text-gray-400">
-                        <li><i class="fas fa-map-marker-alt text-gold-400 mr-2"></i> Quartier d'Affaires, Showroom A&A</li>
-                        <li><i class="fas fa-phone-alt text-gold-400 mr-2"></i> +212 5 22 00 00 00</li>
-                        <li><i class="fas fa-envelope text-gold-400 mr-2"></i> contact@aa-company.com</li>
-                        <li><i class="fas fa-clock text-gold-400 mr-2"></i> Lun - Sam : 09h00 - 19h30</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500">
-                <p>&copy; 2026 A&A Company. Tous droits réservés.</p>
-                <p class="mt-2 sm:mt-0">Mentions légales &bull; Politique de confidentialité</p>
-            </div>
-        </div>
+    <!-- PIED DE PAGE -->
+    <footer>
+        <p>&copy; 2026 AutoPrestige - Tous droits réservés.</p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 5px;">123 Avenue de l'Automobile, Paris | Tél : 01 23 45 67 89</p>
     </footer>
 
-    <!-- TIROIR PANIER (SLIDE-OVER) -->
-    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
-    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-dark-800 border-l border-gray-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="p-6 border-b border-gray-800 flex justify-between items-center">
-            <h3 class="font-serif text-xl font-bold text-white flex items-center">
-                <i class="fas fa-shopping-bag text-gold-400 mr-3"></i> Votre Sélection
-            </h3>
-            <button onclick="toggleCart()" class="text-gray-400 hover:text-white text-xl">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-
-        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
-            <!-- Articles du panier injectés via JS -->
-        </div>
-
-        <div class="p-6 border-t border-gray-800 bg-dark-900">
-            <div class="flex justify-between items-center mb-4">
-                <span class="text-gray-400 text-sm">Estimation Totale</span>
-                <span id="cart-total" class="text-xl font-bold text-gold-400">0 €</span>
-            </div>
-            <button onclick="checkoutDemo()" class="w-full bg-gold-500 hover:bg-gold-600 text-black font-bold py-3.5 rounded-lg transition text-sm">
-                Simuler la réservation / commande
-            </button>
-        </div>
-    </aside>
-
-    <!-- MODALE DÉTAILS VÉHICULE -->
-    <div id="car-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-dark-800 border border-gray-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
-            <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-dark-900/80 text-white hover:text-gold-400 flex items-center justify-center z-10">
-                <i class="fas fa-times"></i>
-            </button>
-            <div id="modal-content"></div>
-        </div>
-    </div>
-
-    <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="fixed bottom-6 right-6 bg-dark-800 border border-gold-500 text-white px-5 py-3.5 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center space-x-3">
-        <i class="fas fa-check-circle text-gold-400 text-lg"></i>
-        <span id="toast-message" class="text-sm font-medium">Action effectuée</span>
-    </div>
-
-    <!-- JAVASCRIPT : CATALOGUE, FILTRES & PANIER -->
+    <!-- SCRIPTS INTERACTIFS -->
     <script>
-        // Base de données des véhicules avec images haute définition
-        const carsData = [
-            {
-                id: 1,
-                brand: "Mercedes-Benz",
-                model: "AMG GT 63 S E Performance",
-                category: "Sportive",
-                year: 2025,
-                mileage: "4 200 km",
-                fuel: "Hybride V8",
-                power: "843 ch",
-                price: 198500,
-                image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80",
-                description: "Coupé 4 portes ultra-performant, freins carbone-céramique, pack nuit AMG et intérieur cuir Nappa exclusif."
-            },
-            {
-                id: 2,
-                brand: "Porsche",
-                model: "911 GT3 (992)",
-                category: "Sportive",
-                year: 2024,
-                mileage: "6 800 km",
-                fuel: "Essence Flat-6",
-                power: "510 ch",
-                price: 229000,
-                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
-                description: "Boîte PDK 7 rapports, sièges baquets intégral carbone, pack Weissach et système de levage de l'essieu avant."
-            },
-            {
-                id: 3,
-                brand: "BMW",
-                model: "M4 Competition xDrive",
-                category: "Sportive",
-                year: 2025,
-                mileage: "8 500 km",
-                fuel: "Essence",
-                power: "530 ch",
-                price: 114900,
-                image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80",
-                description: "Configuration Individual, toit en carbone apparent, système audio Harman Kardon et affichage tête haute."
-            },
-            {
-                id: 4,
-                brand: "Range Rover",
-                model: "Autobiography P530",
-                category: "SUV",
-                year: 2025,
-                mileage: "11 000 km",
-                fuel: "Essence V8",
-                power: "530 ch",
-                price: 168000,
-                image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80",
-                description: "Raffinement absolu, sièges arrière Executive Class massants, suspension pneumatique électronique et son Meridian Signature."
-            },
-            {
-                id: 5,
-                brand: "Audi",
-                model: "RS6 Avant Performance",
-                category: "Berline",
-                year: 2024,
-                mileage: "14 300 km",
-                fuel: "Essence V8",
-                power: "630 ch",
-                price: 142500,
-                image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=900&q=80",
-                description: "Le break ultime : échappement sport RS, phares Matrix LED Laser, jantes forgées 22 pouces et différentiel quattro sport."
-            },
-            {
-                id: 6,
-                brand: "Lamborghini",
-                model: "Huracán EVO Spyder",
-                category: "Sportive",
-                year: 2023,
-                mileage: "9 100 km",
-                fuel: "Essence V10",
-                power: "640 ch",
-                price: 265000,
-                image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=80",
-                description: "V10 atmosphérique mythique, capote électrohydraulique, télémétrie embarquée et sellerie Alcantara surpiquée."
-            },
-            {
-                id: 7,
-                brand: "Tesla",
-                model: "Model S Plaid",
-                category: "Électrique",
-                year: 2025,
-                mileage: "3 400 km",
-                fuel: "100% Électrique",
-                power: "1 020 ch",
-                price: 109900,
-                image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=80",
-                description: "0 à 100 km/h en 2,1 secondes, transmission intégrale Tri-Motor, Autopilot amélioré et autonomie de 600 km WLTP."
-            }
-        ];
+        // Filtrer les voitures par catégorie
+        function filterCars(category, btn) {
+            // Gérer l'état actif des boutons
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
 
-        let cart = [];
-
-        // Formater les prix
-        function formatPrice(price) {
-            return price.toLocaleString('fr-FR') + ' €';
-        }
-
-        // Afficher les cartes de voitures
-        function renderCars(cars) {
-            const grid = document.getElementById('cars-grid');
-            const noResults = document.getElementById('no-results');
-
-            if (cars.length === 0) {
-                grid.innerHTML = '';
-                noResults.classList.remove('hidden');
-                return;
-            }
-
-            noResults.classList.add('hidden');
-            grid.innerHTML = cars.map(car => `
-                <div class="bg-dark-800 rounded-2xl border border-gray-800 overflow-hidden hover:border-gold-500/60 transition duration-300 flex flex-col card-zoom shadow-lg">
-                    <div class="relative h-56 overflow-hidden bg-dark-900">
-                        <img src="${car.image}" alt="${car.brand} ${car.model}" 
-                             onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80'"
-                             class="w-full h-full object-cover transition duration-500">
-                        <span class="absolute top-3 left-3 bg-dark-900/85 backdrop-blur-md text-gold-400 text-xs font-bold px-3 py-1 rounded-full border border-gold-500/30">
-                            ${car.category}
-                        </span>
-                        <span class="absolute top-3 right-3 bg-dark-900/85 backdrop-blur-md text-white text-xs font-semibold px-2.5 py-1 rounded-lg">
-                            ${car.year}
-                        </span>
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <p class="text-xs text-gold-400 font-bold uppercase tracking-wider">${car.brand}</p>
-                            <h3 class="text-xl font-bold text-white mt-1 mb-3">${car.model}</h3>
-
-                            <div class="grid grid-cols-3 gap-2 py-3 border-y border-gray-800 text-xs text-gray-400 mb-4">
-                                <div><i class="fas fa-tachometer-alt text-gold-400 mr-1"></i> ${car.mileage}</div>
-                                <div><i class="fas fa-bolt text-gold-400 mr-1"></i> ${car.power}</div>
-                                <div><i class="fas fa-gas-pump text-gold-400 mr-1"></i> ${car.fuel}</div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="text-xs text-gray-400">Prix TTC certifié</span>
-                                <span class="text-2xl font-extrabold text-white">${formatPrice(car.price)}</span>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <button onclick="openModal(${car.id})" class="bg-dark-700 hover:bg-dark-900 border border-gray-700 text-white text-xs font-semibold py-2.5 rounded-lg transition">
-                                    Détails
-                                </button>
-                                <button onclick="addToCart(${car.id})" class="bg-gold-500 hover:bg-gold-600 text-black text-xs font-bold py-2.5 rounded-lg transition flex items-center justify-center">
-                                    <i class="fas fa-plus mr-1.5"></i> Réserver
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Filtrer les voitures
-        function filterCars() {
-            const search = document.getElementById('search-input').value.toLowerCase();
-            const brand = document.getElementById('brand-filter').value;
-            const category = document.getElementById('category-filter').value;
-
-            const filtered = carsData.filter(car => {
-                const matchSearch = car.brand.toLowerCase().includes(search) || car.model.toLowerCase().includes(search);
-                const matchBrand = brand === 'all' || car.brand === brand;
-                const matchCategory = category === 'all' || car.category === category;
-                return matchSearch && matchBrand && matchCategory;
+            // Afficher/Masquer les cartes
+            const cards = document.querySelectorAll('.car-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
             });
-
-            renderCars(filtered);
         }
 
-        // Réinitialiser les filtres
-        function resetFilters() {
-            document.getElementById('search-input').value = '';
-            document.getElementById('brand-filter').value = 'all';
-            document.getElementById('category-filter').value = 'all';
-            renderCars(carsData);
+        // Ouvrir la fenêtre de contact
+        function openModal(carName) {
+            document.getElementById('carInterest').value = carName;
+            document.getElementById('contactModal').style.display = 'flex';
         }
 
-        // Remplir le select du formulaire d'essai
-        function populateTestDriveSelect() {
-            const select = document.getElementById('test-drive-car');
-            select.innerHTML = carsData.map(car => 
-                `<option value="${car.brand} ${car.model}">${car.brand} ${car.model} (${car.year})</option>`
-            ).join('');
-        }
-
-        // Gestion de la modale de détails
-        function openModal(id) {
-            const car = carsData.find(c => c.id === id);
-            if (!car) return;
-
-            document.getElementById('modal-content').innerHTML = `
-                <img src="${car.image}" alt="${car.model}" class="w-full h-64 object-cover">
-                <div class="p-6 sm:p-8">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <span class="text-gold-400 text-xs font-bold uppercase tracking-wider">${car.brand} &bull; ${car.year}</span>
-                            <h3 class="font-serif text-2xl font-bold text-white mt-1">${car.model}</h3>
-                        </div>
-                        <span class="text-2xl font-extrabold text-gold-400">${formatPrice(car.price)}</span>
-                    </div>
-                    <p class="text-gray-300 text-sm leading-relaxed mb-6">${car.description}</p>
-                    <div class="grid grid-cols-3 gap-4 bg-dark-900 p-4 rounded-xl border border-gray-800 text-center mb-6">
-                        <div>
-                            <p class="text-xs text-gray-400">Kilométrage</p>
-                            <p class="text-sm font-bold text-white mt-1">${car.mileage}</p>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-400">Puissance</p>
-                            <p class="text-sm font-bold text-white mt-1">${car.power}</p>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-400">Motorisation</p>
-                            <p class="text-sm font-bold text-white mt-1">${car.fuel}</p>
-                        </div>
-                    </div>
-                    <button onclick="addToCart(${car.id}); closeModal();" class="w-full bg-gold-500 hover:bg-gold-600 text-black font-bold py-3.5 rounded-lg transition text-sm">
-                        Ajouter à ma sélection
-                    </button>
-                </div>
-            `;
-            const modal = document.getElementById('car-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
+        // Fermer la fenêtre de contact
         function closeModal() {
-            const modal = document.getElementById('car-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            document.getElementById('contactModal').style.display = 'none';
         }
 
-        // Gestion du panier
-        function toggleCart() {
-            const drawer = document.getElementById('cart-drawer');
-            const overlay = document.getElementById('cart-overlay');
-            drawer.classList.toggle('translate-x-full');
-            overlay.classList.toggle('hidden');
-        }
-
-        function addToCart(id) {
-            const car = carsData.find(c => c.id === id);
-            if (!car) return;
-
-            if (cart.some(item => item.id === id)) {
-                showToast("Ce véhicule est déjà dans votre sélection.");
-                return;
-            }
-
-            cart.push(car);
-            updateCartUI();
-            showToast(`${car.brand} ${car.model} ajouté à votre sélection.`);
-        }
-
-        function removeFromCart(id) {
-            cart = cart.filter(item => item.id !== id);
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            const badge = document.getElementById('cart-badge');
-            const itemsContainer = document.getElementById('cart-items');
-            const totalEl = document.getElementById('cart-total');
-
-            badge.textContent = cart.length;
-
-            if (cart.length === 0) {
-                itemsContainer.innerHTML = `
-                    <div class="text-center py-12 text-gray-500">
-                        <i class="fas fa-car text-3xl mb-3"></i>
-                        <p class="text-sm">Aucun véhicule sélectionné pour le moment.</p>
-                    </div>
-                `;
-                totalEl.textContent = '0 €';
-                return;
-            }
-
-            itemsContainer.innerHTML = cart.map(item => `
-                <div class="flex items-center justify-between bg-dark-900 p-3.5 rounded-xl border border-gray-800">
-                    <div class="flex items-center space-x-3">
-                        <img src="${item.image}" alt="${item.model}" class="w-16 h-12 object-cover rounded-lg">
-                        <div>
-                            <p class="text-xs text-gold-400 font-bold">${item.brand}</p>
-                            <p class="text-sm font-bold text-white">${item.model}</p>
-                            <p class="text-xs text-gray-400">${formatPrice(item.price)}</p>
-                        </div>
-                    </div>
-                    <button onclick="removeFromCart(${item.id})" class="text-gray-500 hover:text-red-400 p-2">
-                        <i class="fas fa-trash-alt"></i>
-                    </button>
-                </div>
-            `).join('');
-
-            const total = cart.reduce((sum, item) => sum + item.price, 0);
-            totalEl.textContent = formatPrice(total);
-        }
-
-        function checkoutDemo() {
-            if (cart.length === 0) {
-                showToast("Votre sélection est vide.");
-                return;
-            }
-            cart = [];
-            updateCartUI();
-            toggleCart();
-            showToast("Simulation de réservation enregistrée ! Un conseiller A&A vous contactera.");
-        }
-
-        // Formulaire d'essai
-        function submitTestDrive(e) {
+        // Simulation d'envoi du formulaire
+        function submitForm(e) {
             e.preventDefault();
-            const selectedCar = document.getElementById('test-drive-car').value;
-            e.target.reset();
-            showToast(`Demande d'essai confirmée pour : ${selectedCar}`);
+            alert('Merci ! Votre demande a bien été envoyée. Un conseiller vous recontactera très rapidement.');
+            closeModal();
         }
-
-        // Notification Toast
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = message;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3500);
-        }
-
-        // Initialisation au chargement de la page
-        document.addEventListener('DOMContentLoaded', () => {
-            renderCars(carsData);
-            populateTestDriveSelect();
-            updateCartUI();
-        });
     </script>
+
 </body>
 </html>
